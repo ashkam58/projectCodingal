@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { 
   CheckCircle2, Sparkles, Brain, Cpu, Search, 
   ArrowRight, ArrowUp, ArrowDown, Code2, Trash2, RotateCcw,
-  MousePointerClick, Lightbulb, Home
+  MousePointerClick, Lightbulb, Home, ChevronDown, ChevronUp
 } from 'lucide-react';
 
 // --- INJECT FONTS AND GLOBAL STYLES ---
@@ -13,6 +13,14 @@ const injectStyles = () => {
   style.id = 'codequest-styles';
   style.innerHTML = `
     @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Kalam:wght@400;700&family=Fira+Code:wght@400;600&display=swap');
+
+    *, *:before, *:after {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='10' cy='6' r='5' fill='%23fde047' stroke='%231e293b' stroke-width='2.5'/%3E%3Cline x1='10' y1='11' x2='10' y2='26' stroke='%231e293b' stroke-width='2.5' stroke-linecap='round'/%3E%3Cline x1='10' y1='16' x2='5' y2='21' stroke='%231e293b' stroke-width='2.5' stroke-linecap='round'/%3E%3Cline x1='10' y1='16' x2='15' y2='21' stroke='%231e293b' stroke-width='2.5' stroke-linecap='round'/%3E%3Cline x1='10' y1='20' x2='5' y2='25' stroke='%231e293b' stroke-width='2' stroke-linecap='round'/%3E%3Cline x1='10' y1='20' x2='15' y2='25' stroke='%231e293b' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") 10 0, default;
+    }
+
+    button, a, [role="button"] {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='10' cy='6' r='5' fill='%23f9a8d4' stroke='%231e293b' stroke-width='2.5'/%3E%3Cline x1='10' y1='11' x2='10' y2='26' stroke='%231e293b' stroke-width='2.5' stroke-linecap='round'/%3E%3Cline x1='10' y1='16' x2='5' y2='21' stroke='%231e293b' stroke-width='2.5' stroke-linecap='round'/%3E%3Cline x1='10' y1='16' x2='15' y2='21' stroke='%231e293b' stroke-width='2.5' stroke-linecap='round'/%3E%3Cline x1='10' y1='20' x2='5' y2='25' stroke='%231e293b' stroke-width='2' stroke-linecap='round'/%3E%3Cline x1='10' y1='20' x2='15' y2='25' stroke='%231e293b' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") 10 0, pointer;
+    }
 
     body {
       background-color: #f8fafc;
@@ -29,7 +37,6 @@ const injectStyles = () => {
     .highlighter-cyan { background: linear-gradient(180deg, rgba(255,255,255,0) 50%, #67e8f9 50%); }
     .highlighter-lime { background: linear-gradient(180deg, rgba(255,255,255,0) 50%, #a3e635 50%); }
 
-    /* Bouncy Animations */
     @keyframes bounce-in {
       0% { transform: scale(0.8); opacity: 0; }
       50% { transform: scale(1.05); }
@@ -42,11 +49,54 @@ const injectStyles = () => {
       50% { transform: translateY(-10px) rotate(2deg); }
     }
     .animate-float { animation: float 3s ease-in-out infinite; }
-    
-    /* Scene transitions */
+
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(-3deg); }
+      50% { transform: rotate(3deg); }
+    }
+    .animate-wiggle { animation: wiggle 0.4s ease-in-out; }
+
+    @keyframes pop-in {
+      0% { transform: scale(0) rotate(-10deg); opacity: 0; }
+      70% { transform: scale(1.15) rotate(5deg); }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .animate-pop-in { animation: pop-in 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px) rotate(-2deg); }
+      40% { transform: translateX(8px) rotate(2deg); }
+      60% { transform: translateX(-5px) rotate(-1deg); }
+      80% { transform: translateX(5px) rotate(1deg); }
+    }
+    .animate-shake { animation: shake 0.5s ease-in-out; }
+
+    @keyframes celebrate {
+      0%   { transform: scale(1) rotate(0deg); }
+      25%  { transform: scale(1.2) rotate(-5deg); }
+      50%  { transform: scale(1.3) rotate(5deg); }
+      75%  { transform: scale(1.15) rotate(-3deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    .animate-celebrate { animation: celebrate 0.6s ease-in-out; }
+
+    @keyframes slide-down {
+      0%  { transform: translateY(-20px); opacity: 0; }
+      100%{ transform: translateY(0);     opacity: 1; }
+    }
+    .animate-slide-down { animation: slide-down 0.4s ease-out forwards; }
+
     .scene-transition { transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out; }
     .scene-out { opacity: 0; transform: scale(0.95); }
     .scene-in { opacity: 1; transform: scale(1); }
+
+    /* Confetti burst */
+    @keyframes confetti-fall {
+      0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(80px) rotate(720deg); opacity: 0; }
+    }
+    .confetti-piece { animation: confetti-fall 1s ease-in forwards; }
   `;
   document.head.appendChild(style);
 };
@@ -114,12 +164,35 @@ const Sticker = ({ icon: Icon, emoji, color, className="" }) => (
   </div>
 );
 
+// --- CONFETTI BURST ---
+const ConfettiBurst = ({ active }) => {
+  if (!active) return null;
+  const pieces = ['🎉','⭐','🌟','✨','🎊','💛','💙','🩷'];
+  return (
+    <div className="fixed inset-0 pointer-events-none z-50 flex items-start justify-center overflow-hidden">
+      {pieces.map((p, i) => (
+        <span
+          key={i}
+          className="confetti-piece text-3xl absolute"
+          style={{
+            left: `${10 + i * 10}%`,
+            top: '10%',
+            animationDelay: `${i * 0.08}s`,
+          }}
+        >
+          {p}
+        </span>
+      ))}
+    </div>
+  );
+};
+
 // --- SCENES ---
 
 const IntroScene = ({ onNext }) => (
   <div className="flex flex-col items-center justify-center min-h-screen relative px-4 py-12 animate-bounce-in">
     <Sticker emoji="🤖" color="bg-cyan-300" className="-top-4 -left-4 md:top-20 md:left-20" />
-    <Sticker emoji="🎯" color="bg-pink-300" className="top-20 right-4 md:top-20 md:right-32" style={{animationDelay: "1s"}} />
+    <Sticker emoji="🎯" color="bg-pink-300" className="top-20 right-4 md:top-20 md:right-32" />
     
     <DoodleCard className="max-w-3xl w-full text-center my-8 z-10" rotation="-1">
       <div className="inline-block px-4 py-1 bg-yellow-300 border-2 border-slate-800 rounded-full font-chunky text-slate-800 mb-6 transform -rotate-2">
@@ -134,7 +207,7 @@ const IntroScene = ({ onNext }) => (
         <p>You wrote an amazing Python program that guesses numbers lightning fast!</p>
         <div className="bg-slate-50 border-4 border-slate-800 rounded-2xl p-6 mt-8 transform rotate-1 shadow-inner">
           <p className="text-slate-700">If I asked you to guess a number between 1 and 1,000,000, checking every number would take forever! 🐢</p>
-          <p className="font-bold text-cyan-600 mt-4">Your code uses <span className="highlighter-cyan px-2 text-slate-800">Binary Search</span> (Divide & Conquer) to find it instantly! ⚡</p>
+          <p className="font-bold text-cyan-600 mt-4">Your code uses <span className="highlighter-cyan px-2 text-slate-800">Binary Search</span> (Divide &amp; Conquer) to find it instantly! ⚡</p>
         </div>
       </div>
 
@@ -149,84 +222,183 @@ const VisualizerScene = ({ onNext }) => {
   const MAX_NUM = 20;
   const [low, setLow] = useState(1);
   const [high, setHigh] = useState(MAX_NUM);
-  const [status, setStatus] = useState("Think of a number between 1 and 20!");
   const [attempts, setAttempts] = useState(0);
   const [gameOver, setGameOver] = useState(false);
+  const [feedback, setFeedback] = useState<null|'lower'|'higher'|'correct'>(null);
+  const [statusEmoji, setStatusEmoji] = useState("🤔");
+  const [statusText, setStatusText] = useState("Think of a number between 1 and 20, then press a button!");
+  const [shake, setShake] = useState(false);
+  const [celebrate, setCelebrate] = useState(false);
+  const [confetti, setConfetti] = useState(false);
+  const [lastGuessAnim, setLastGuessAnim] = useState(false);
 
   const guess = Math.floor((low + high) / 2);
 
+  const triggerShake = () => {
+    setShake(true);
+    setTimeout(() => setShake(false), 600);
+  };
+
   const handleAction = (type) => {
     if (gameOver) return;
-    setAttempts(a => a + 1);
+    setFeedback(type);
+    setLastGuessAnim(true);
+    setTimeout(() => setLastGuessAnim(false), 600);
+    const nextAttempts = attempts + 1;
+    setAttempts(nextAttempts);
 
     if (type === 'correct') {
-      setStatus(`🎉 I guessed it! Your number was ${guess} in ${attempts + 1} attempts!`);
-      setGameOver(true); audio.playSuccess();
-    } 
-    else if (type === 'higher') {
+      setStatusEmoji('🎉');
+      setStatusText(`YESSS! Your number was ${guess}, found in ${nextAttempts} ${nextAttempts === 1 ? 'guess' : 'guesses'}!`);
+      setGameOver(true);
+      setCelebrate(true);
+      setConfetti(true);
+      audio.playSuccess();
+      setTimeout(() => setCelebrate(false), 700);
+      setTimeout(() => setConfetti(false), 2000);
+    } else if (type === 'lower') {
+      // User says "Go Lower" → AI guess was too HIGH → move high down
       audio.playSwoosh();
-      if (guess + 1 > high) { setStatus("🤔 Something is wrong! Rules broken."); setGameOver(true); } 
-      else { setLow(guess + 1); setStatus("🔼 Got it! Eliminating the bottom half..."); }
-    } 
-    else if (type === 'lower') {
+      if (guess - 1 < low) {
+        setStatusEmoji('🤔');
+        setStatusText("Hmm, something doesn't add up! Are you tricking me? 😄");
+        setGameOver(true);
+        triggerShake();
+      } else {
+        setHigh(guess - 1);
+        setStatusEmoji('🔽');
+        setStatusText(`Got it! ${guess} is too high. Searching lower...`);
+      }
+    } else if (type === 'higher') {
+      // User says "Go Higher" → AI guess was too LOW → move low up
       audio.playSwoosh();
-      if (guess - 1 < low) { setStatus("🤔 Hmm, you're tricking me!"); setGameOver(true); } 
-      else { setHigh(guess - 1); setStatus("🔽 Got it! Eliminating the top half..."); }
+      if (guess + 1 > high) {
+        setStatusEmoji('🤔');
+        setStatusText("Something went wrong! Rules broken? 🧐");
+        setGameOver(true);
+        triggerShake();
+      } else {
+        setLow(guess + 1);
+        setStatusEmoji('🔼');
+        setStatusText(`Got it! ${guess} is too low. Searching higher...`);
+      }
     }
   };
 
   const reset = () => {
     setLow(1); setHigh(MAX_NUM); setAttempts(0); setGameOver(false);
-    setStatus("Think of a number between 1 and 20!"); audio.playPop();
+    setFeedback(null);
+    setStatusEmoji("🤔");
+    setStatusText("Think of a number between 1 and 20, then press a button!");
+    audio.playPop();
   };
 
   const numbers = Array.from({ length: MAX_NUM }, (_, i) => i + 1);
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen relative px-4 py-8 w-full max-w-7xl mx-auto animate-bounce-in">
+      <ConfettiBurst active={confetti} />
+
       <div className="text-center mb-6 relative z-10 w-full">
         <span className="inline-block px-4 py-1 bg-sky-300 border-2 border-slate-800 rounded-full font-chunky text-slate-800 mb-2 transform -rotate-2">LEVEL 1</span>
         <h2 className="text-4xl md:text-5xl font-chunky text-slate-800 mb-2">Live Tracker 🔍</h2>
         <p className="font-hand text-xl text-slate-600 bg-white px-4 py-2 rounded-xl border-2 border-slate-300 inline-block shadow-sm">
-          Play the game and watch how your variables <span className="font-code text-pink-500 font-bold">low</span> and <span className="font-code text-cyan-500 font-bold">high</span> trap the answer!
+          Think of a number! Tell the AI to go <span className="font-code text-pink-500 font-bold">higher</span> or <span className="font-code text-cyan-500 font-bold">lower</span> after each guess.
         </p>
+      </div>
+
+      {/* HOW TO PLAY hint */}
+      <div className="w-full max-w-7xl mb-6 z-10 flex gap-4 flex-wrap justify-center">
+        <div className="bg-pink-100 border-4 border-slate-800 rounded-2xl px-5 py-3 shadow-[4px_4px_0_#1e293b] flex items-center gap-3 font-hand text-lg text-slate-700 animate-slide-down">
+          <span className="text-2xl">👆</span>
+          <span>AI guesses <b>10</b>. Your number is <b>5</b>? → Press <b className="text-pink-600">"Go Lower!"</b></span>
+        </div>
+        <div className="bg-cyan-100 border-4 border-slate-800 rounded-2xl px-5 py-3 shadow-[4px_4px_0_#1e293b] flex items-center gap-3 font-hand text-lg text-slate-700 animate-slide-down">
+          <span className="text-2xl">👆</span>
+          <span>AI guesses <b>10</b>. Your number is <b>18</b>? → Press <b className="text-cyan-600">"Go Higher!"</b></span>
+        </div>
       </div>
 
       <div className="flex flex-col lg:flex-row gap-6 w-full z-10">
         {/* LEFT: THE VISUALIZER */}
         <DoodleCard className="flex-1 flex flex-col bg-slate-50" rotation="0">
-          <div className="bg-white border-4 border-slate-800 rounded-2xl p-4 text-center shadow-[4px_4px_0_#1e293b] mb-6">
-            <h3 className="font-chunky text-2xl text-slate-800">{status}</h3>
-            {!gameOver && <p className="font-hand text-lg text-slate-500 mt-1">My guess is: <span className="text-3xl font-chunky text-blue-500">{guess}</span></p>}
+
+          {/* Status Box */}
+          <div className={`bg-white border-4 border-slate-800 rounded-2xl p-4 text-center shadow-[4px_4px_0_#1e293b] mb-6 transition-all ${shake ? 'animate-shake' : ''} ${celebrate ? 'animate-celebrate' : ''}`}>
+            <div className="text-4xl mb-1">{statusEmoji}</div>
+            <h3 className="font-chunky text-xl text-slate-800">{statusText}</h3>
+            {!gameOver && (
+              <div className="mt-3 flex items-center justify-center gap-3">
+                <div className="bg-yellow-200 border-4 border-slate-800 rounded-2xl px-6 py-2 shadow-[4px_4px_0_#1e293b]">
+                  <span className="font-hand text-lg text-slate-600">AI's guess:</span>
+                  <span className={`ml-2 text-4xl font-chunky text-blue-600 ${lastGuessAnim ? 'animate-pop-in inline-block' : 'inline-block'}`}>{guess}</span>
+                </div>
+                <div className="font-hand text-slate-500 text-lg">
+                  Attempt <b className="text-slate-800">#{attempts + 1}</b>
+                </div>
+              </div>
+            )}
           </div>
 
+          {/* Number Grid */}
           <div className="grid grid-cols-5 md:grid-cols-10 gap-2 mb-8">
             {numbers.map(num => {
               const isEliminated = num < low || num > high;
               const isGuess = num === guess && !gameOver;
-              const isTarget = num === guess && gameOver && status.includes('🎉');
+              const isWon = num === guess && gameOver && statusText.includes('YESSS');
               return (
                 <div key={num} className={`relative h-12 rounded-lg border-2 flex items-center justify-center font-chunky text-xl transition-all duration-500
-                    ${isEliminated ? 'bg-slate-200 border-slate-300 text-slate-400 opacity-50 scale-90' : 'bg-white border-slate-800 text-slate-800 shadow-[2px_2px_0_#1e293b] scale-100'}
-                    ${isGuess ? 'bg-yellow-300 border-yellow-600 text-yellow-900 scale-110 shadow-[4px_4px_0_#ca8a04] z-10 animate-pulse' : ''}
-                    ${isTarget ? 'bg-green-400 border-green-700 text-white scale-110 shadow-[4px_4px_0_#15803d] z-10 animate-bounce' : ''}`}>
+                    ${isEliminated ? 'bg-slate-200 border-slate-300 text-slate-400 opacity-40 scale-90' : 'bg-white border-slate-800 text-slate-800 shadow-[2px_2px_0_#1e293b] scale-100'}
+                    ${isGuess ? 'bg-yellow-300 border-yellow-600 text-yellow-900 scale-125 shadow-[4px_4px_0_#ca8a04] z-10 animate-pulse' : ''}
+                    ${isWon ? 'bg-green-400 border-green-700 text-white scale-125 shadow-[4px_4px_0_#15803d] z-10 animate-bounce' : ''}`}>
                   {num}
-                  {num === low && !gameOver && <div className="absolute -bottom-6 text-xs font-code font-bold text-pink-500 flex flex-col items-center animate-bounce"><ArrowUp size={14}/> low</div>}
-                  {num === high && !gameOver && <div className="absolute -top-6 text-xs font-code font-bold text-cyan-500 flex flex-col items-center animate-bounce">high <ArrowDown size={14}/></div>}
-                  {isEliminated && <Trash2 size={24} className="absolute text-red-400/30" />}
+                  {num === low && !gameOver && <div className="absolute -bottom-6 text-xs font-code font-bold text-pink-500 flex flex-col items-center animate-bounce"><ArrowUp size={14}/>low</div>}
+                  {num === high && !gameOver && <div className="absolute -top-6 text-xs font-code font-bold text-cyan-500 flex flex-col items-center animate-bounce">high<ArrowDown size={14}/></div>}
+                  {isEliminated && <Trash2 size={20} className="absolute text-red-400/40" />}
                 </div>
               );
             })}
           </div>
 
+          {/* Action Buttons */}
           <div className="flex flex-wrap justify-center gap-4 mt-auto">
             {!gameOver ? (
               <>
-                <DoodleButton onClick={() => handleAction('higher')} color="bg-pink-300 text-slate-900 text-sm">Too Low! 🔼</DoodleButton>
-                <DoodleButton onClick={() => handleAction('correct')} color="bg-green-400 text-white text-sm">Correct! ✅</DoodleButton>
-                <DoodleButton onClick={() => handleAction('lower')} color="bg-cyan-300 text-slate-900 text-sm">Too High! 🔽</DoodleButton>
+                {/* GO HIGHER — AI's guess was too LOW, need to search upward */}
+                <button
+                  onClick={() => handleAction('higher')}
+                  className="font-chunky text-lg uppercase tracking-wider px-6 py-4 border-4 border-slate-800 bg-pink-300 rounded-2xl shadow-[4px_4px_0_#1e293b] active:shadow-none active:translate-y-1 active:translate-x-1 transition-all flex flex-col items-center gap-1 hover:bg-pink-400 hover:scale-105 group"
+                >
+                  <ChevronUp size={28} className="group-hover:animate-bounce" />
+                  Go Higher! 🔼
+                  <span className="text-xs font-hand normal-case text-slate-600">My number is bigger</span>
+                </button>
+
+                {/* CORRECT */}
+                <button
+                  onClick={() => handleAction('correct')}
+                  className="font-chunky text-lg uppercase tracking-wider px-6 py-4 border-4 border-slate-800 bg-green-400 rounded-2xl shadow-[4px_4px_0_#1e293b] active:shadow-none active:translate-y-1 active:translate-x-1 transition-all flex flex-col items-center gap-1 hover:bg-green-500 hover:scale-105 text-white"
+                >
+                  <span className="text-2xl">✅</span>
+                  That's It!
+                  <span className="text-xs font-hand normal-case text-green-100">You got it right!</span>
+                </button>
+
+                {/* GO LOWER — AI's guess was too HIGH, need to search downward */}
+                <button
+                  onClick={() => handleAction('lower')}
+                  className="font-chunky text-lg uppercase tracking-wider px-6 py-4 border-4 border-slate-800 bg-cyan-300 rounded-2xl shadow-[4px_4px_0_#1e293b] active:shadow-none active:translate-y-1 active:translate-x-1 transition-all flex flex-col items-center gap-1 hover:bg-cyan-400 hover:scale-105 group"
+                >
+                  <ChevronDown size={28} className="group-hover:animate-bounce" />
+                  Go Lower! 🔽
+                  <span className="text-xs font-hand normal-case text-slate-600">My number is smaller</span>
+                </button>
               </>
-            ) : <DoodleButton onClick={reset} color="bg-yellow-300 text-slate-900"><RotateCcw className="inline mr-2" /> Play Again</DoodleButton>}
+            ) : (
+              <DoodleButton onClick={reset} color="bg-yellow-300 text-slate-900">
+                <RotateCcw className="inline mr-2" /> Play Again
+              </DoodleButton>
+            )}
           </div>
         </DoodleCard>
 
@@ -251,24 +423,24 @@ const VisualizerScene = ({ onNext }) => {
               <span className="text-[#8be9fd]">guess</span> = (low + high) // <span className="text-[#bd93f9]">2</span>  <span className="text-yellow-300 font-bold">➔ {guess}</span>
             </div>
 
-            <div className="ml-4 mt-2"><span className="text-[#8be9fd]">feedback</span> = input(<span className="text-[#f1fa8c]">"Higher, Lower, Correct?"</span>)</div>
+            <div className="ml-4 mt-2"><span className="text-[#8be9fd]">feedback</span> = input(<span className="text-[#f1fa8c]">"Higher(h), Lower(l), Correct(c)?"</span>)</div>
 
-            <div className={`ml-4 mt-2 transition-colors duration-300 p-1 rounded ${gameOver && status.includes('🎉') ? 'bg-green-500/20 border-l-4 border-green-500' : ''}`}>
+            <div className={`ml-4 mt-2 transition-colors duration-300 p-1 rounded ${gameOver && statusText.includes('YESSS') ? 'bg-green-500/20 border-l-4 border-green-500' : ''}`}>
               <span className="text-[#ff79c6]">if</span> feedback == <span className="text-[#f1fa8c]">'c'</span>:<br/>
               <span className="ml-4 text-[#ff79c6]">break</span>
             </div>
 
-            <div className={`ml-4 transition-colors duration-300 p-1 rounded`}>
-              <span className="text-[#ff79c6]">elif</span> feedback == <span className="text-[#f1fa8c]">'h'</span>:<br/>
-              <div className={`ml-4 p-1 rounded ${!gameOver && attempts > 0 && low === guess ? 'bg-pink-500/40 border-l-4 border-pink-500' : ''}`}>
-                 <span className="text-[#ffb86c]">low</span> = guess + <span className="text-[#bd93f9]">1</span>
+            <div className={`ml-4 transition-colors duration-300 p-1 rounded ${feedback === 'higher' ? 'bg-pink-500/40 border-l-4 border-pink-500' : ''}`}>
+              <span className="text-[#ff79c6]">elif</span> feedback == <span className="text-[#f1fa8c]">'h'</span>: <span className="text-[#6272a4]"># Go higher!</span><br/>
+              <div className="ml-4">
+                <span className="text-[#ffb86c]">low</span> = guess + <span className="text-[#bd93f9]">1</span>
               </div>
             </div>
 
-            <div className={`ml-4 transition-colors duration-300 p-1 rounded`}>
-              <span className="text-[#ff79c6]">elif</span> feedback == <span className="text-[#f1fa8c]">'l'</span>:<br/>
-              <div className={`ml-4 p-1 rounded ${!gameOver && attempts > 0 && high === guess ? 'bg-cyan-500/40 border-l-4 border-cyan-500' : ''}`}>
-                 <span className="text-[#ffb86c]">high</span> = guess - <span className="text-[#bd93f9]">1</span>
+            <div className={`ml-4 transition-colors duration-300 p-1 rounded ${feedback === 'lower' ? 'bg-cyan-500/40 border-l-4 border-cyan-500' : ''}`}>
+              <span className="text-[#ff79c6]">elif</span> feedback == <span className="text-[#f1fa8c]">'l'</span>: <span className="text-[#6272a4]"># Go lower!</span><br/>
+              <div className="ml-4">
+                <span className="text-[#ffb86c]">high</span> = guess - <span className="text-[#bd93f9]">1</span>
               </div>
             </div>
           </div>
@@ -282,44 +454,43 @@ const VisualizerScene = ({ onNext }) => {
   );
 };
 
-// --- NEW LEVEL 2: BUILD THE CODE ---
+// --- LEVEL 2: BUILD THE CODE ---
 const CodeBuilderScene = ({ onNext }) => {
   const [completed, setCompleted] = useState([]);
   const [activeExp, setActiveExp] = useState(null);
+  const [lastPlaced, setLastPlaced] = useState(null);
 
   const blocks = [
     { id: 'loop', code: 'while low <= high:', label: '🔁 1. Setup the Loop', exp: "Awesome! The loop keeps running as long as our search space is valid. If low crosses high, we know the number is missing!" },
     { id: 'mid', code: 'guess = (low + high) // 2', label: '🎯 2. Find the Middle', exp: "Perfect math! We add the boundaries and divide by 2. The `//` symbol means integer division, so we always get a whole number!" },
-    { id: 'low', code: 'low = guess + 1', label: '🔼 3. Move Low Up', exp: "Genius! If the guess was too low, the target MUST be higher. By moving 'low' up, we instantly eliminate the entire bottom half of the numbers!" },
-    { id: 'high', code: 'high = guess - 1', label: '🔽 4. Move High Down', exp: "Exactly! If the guess was too high, the target MUST be lower. By moving 'high' down, we instantly eliminate the entire top half!" }
+    { id: 'low', code: 'low = guess + 1', label: '🔼 3. Move Low Up (Go Higher)', exp: "Genius! If the user says 'Go Higher', the answer MUST be bigger. By moving 'low' up to guess+1, we eliminate the entire bottom half instantly!" },
+    { id: 'high', code: 'high = guess - 1', label: '🔽 4. Move High Down (Go Lower)', exp: "Exactly! If the user says 'Go Lower', the answer MUST be smaller. By moving 'high' down to guess-1, we eliminate the entire top half instantly!" }
   ];
 
-  // To enforce sequential building for better learning:
   const nextRequiredBlockId = blocks[completed.length]?.id;
   const isFullyBuilt = completed.length === blocks.length;
 
   const handleBlockClick = (block) => {
-    if (completed.includes(block.id)) return; // Already placed
-    
+    if (completed.includes(block.id)) return;
     if (block.id !== nextRequiredBlockId) {
-      // Shakes head if wrong order (optional visual feedback, but let's keep it simple)
       audio.playSwoosh();
       return;
     }
-
-    setCompleted([...completed, block.id]);
+    const newCompleted = [...completed, block.id];
+    setCompleted(newCompleted);
     setActiveExp(block);
+    setLastPlaced(block.id);
     audio.playPop();
-    if (completed.length + 1 === blocks.length) setTimeout(() => audio.playSuccess(), 500);
-  }
+    setTimeout(() => setLastPlaced(null), 600);
+    if (newCompleted.length === blocks.length) setTimeout(() => audio.playSuccess(), 500);
+  };
 
   const renderSlot = (blockId, defaultText) => {
     const isPlaced = completed.includes(blockId);
     const blockData = blocks.find(b => b.id === blockId);
-    
     if (isPlaced) {
       return (
-        <div className="bg-green-500/20 border-l-4 border-green-500 px-3 py-1 text-green-300 font-bold animate-bounce-in">
+        <div className={`bg-green-500/20 border-l-4 border-green-500 px-3 py-1 text-green-300 font-bold ${lastPlaced === blockId ? 'animate-pop-in' : 'animate-bounce-in'}`}>
           {blockData.code}
         </div>
       );
@@ -343,7 +514,7 @@ const CodeBuilderScene = ({ onNext }) => {
 
       <div className="flex flex-col lg:flex-row gap-6 w-full z-10">
         
-        {/* LEFT: THE CODE EDITOR SKELETON */}
+        {/* LEFT: CODE EDITOR SKELETON */}
         <div className="flex-1 w-full bg-[#1e1e2e] border-4 border-slate-800 rounded-3xl shadow-[8px_8px_0_#1e293b] flex flex-col overflow-hidden">
           <div className="bg-slate-800 flex items-center px-4 py-3 border-b-4 border-slate-900 shrink-0 gap-3">
             <div className="flex gap-2"><div className="w-3 h-3 rounded-full bg-red-400"></div><div className="w-3 h-3 rounded-full bg-yellow-400"></div><div className="w-3 h-3 rounded-full bg-green-400"></div></div>
@@ -371,14 +542,14 @@ const CodeBuilderScene = ({ onNext }) => {
             </div>
 
             <div className="ml-8 mt-2">
-              <span className="text-[#ff79c6]">elif</span> feedback == <span className="text-[#f1fa8c]">'h'</span>: <span className="text-[#6272a4]"># Number is higher!</span>
+              <span className="text-[#ff79c6]">elif</span> feedback == <span className="text-[#f1fa8c]">'h'</span>: <span className="text-[#6272a4]"># User says Go Higher!</span>
             </div>
             <div className="ml-16">
               {renderSlot('low', '___ INJECT LOW ADJUSTMENT ___')}
             </div>
 
             <div className="ml-8 mt-2">
-              <span className="text-[#ff79c6]">elif</span> feedback == <span className="text-[#f1fa8c]">'l'</span>: <span className="text-[#6272a4]"># Number is lower!</span>
+              <span className="text-[#ff79c6]">elif</span> feedback == <span className="text-[#f1fa8c]">'l'</span>: <span className="text-[#6272a4]"># User says Go Lower!</span>
             </div>
             <div className="ml-16">
               {renderSlot('high', '___ INJECT HIGH ADJUSTMENT ___')}
@@ -392,12 +563,12 @@ const CodeBuilderScene = ({ onNext }) => {
           {/* Teacher Explanation Card */}
           <DoodleCard className="bg-sky-50 min-h-[160px] flex flex-col justify-center" rotation="1">
             <div className="flex items-start gap-4">
-              <div className="bg-yellow-300 p-3 rounded-full border-4 border-slate-800 shadow-[2px_2px_0_#1e293b]">
+              <div className="bg-yellow-300 p-3 rounded-full border-4 border-slate-800 shadow-[2px_2px_0_#1e293b] shrink-0">
                 <Lightbulb size={32} className="text-slate-800" />
               </div>
               <div>
                 <h3 className="font-chunky text-xl text-slate-800 mb-2">Teacher Note:</h3>
-                <p className="font-hand text-xl text-slate-600 leading-snug">
+                <p className={`font-hand text-xl text-slate-600 leading-snug ${activeExp ? 'animate-slide-down' : ''}`}>
                   {activeExp ? activeExp.exp : "We need to piece the algorithm together! Click the flashing yellow block that fits next."}
                 </p>
               </div>
@@ -413,7 +584,6 @@ const CodeBuilderScene = ({ onNext }) => {
               {blocks.map(block => {
                 const isPlaced = completed.includes(block.id);
                 const isNext = block.id === nextRequiredBlockId;
-                
                 return (
                   <button
                     key={block.id}
@@ -421,31 +591,29 @@ const CodeBuilderScene = ({ onNext }) => {
                     disabled={isPlaced}
                     className={`font-code text-left text-sm md:text-base px-4 py-4 rounded-xl border-4 shadow-[4px_4px_0_#1e293b] active:translate-y-1 active:translate-x-1 active:shadow-none transition-all flex justify-between items-center
                       ${isPlaced ? 'bg-green-100 border-green-500 text-green-700 opacity-60 shadow-none translate-y-1 translate-x-1' 
-                      : isNext ? 'bg-yellow-200 border-slate-800 text-slate-800 hover:bg-yellow-300 animate-pulse' 
+                      : isNext ? 'bg-yellow-200 border-slate-800 text-slate-800 hover:bg-yellow-300 animate-pulse hover:scale-105' 
                       : 'bg-white border-slate-800 text-slate-800 hover:bg-slate-50 opacity-80'}`}
                   >
                     <span>{block.label}</span>
                     <span className="font-bold opacity-50">{isPlaced ? '✓ Placed' : '+ Add'}</span>
                   </button>
-                )
+                );
               })}
             </div>
           </DoodleCard>
 
           {isFullyBuilt && (
-             <div className="flex justify-end animate-bounce-in">
-               <DoodleButton onClick={onNext} color="bg-green-400 text-slate-900" className="w-full">
-                 Code Complete! Finish 🌟
-               </DoodleButton>
-             </div>
+            <div className="flex justify-end animate-bounce-in">
+              <DoodleButton onClick={onNext} color="bg-green-400 text-slate-900" className="w-full">
+                Code Complete! Finish 🌟
+              </DoodleButton>
+            </div>
           )}
-
         </div>
       </div>
     </div>
   );
 };
-
 
 const OutroScene = () => (
   <div className="flex flex-col items-center justify-center min-h-screen relative px-4 text-center animate-bounce-in">
@@ -469,7 +637,7 @@ const OutroScene = () => (
         </li>
         <li className="flex items-center gap-4">
           <span className="bg-lime-100 rounded-full p-2 border-2 border-slate-800 shrink-0"><Code2 className="text-lime-600" /></span> 
-          <div>By changing <code className="bg-slate-100 px-2 rounded text-pink-500 font-code font-bold">low</code> and <code className="bg-slate-100 px-2 rounded text-cyan-500 font-code font-bold">high</code> boundaries, we instantly delete half the wrong answers every turn!</div>
+          <div>You say <b>"Go Higher"</b> or <b>"Go Lower"</b> — and the AI eliminates half the numbers every time!</div>
         </li>
       </ul>
     </DoodleCard>
@@ -484,6 +652,7 @@ const OutroScene = () => (
 export default function App() {
   const [scene, setScene] = useState(0);
   const [transitionState, setTransitionState] = useState('in');
+  const navigate = useNavigate();
 
   useEffect(() => { injectStyles(); }, []);
 
@@ -505,8 +674,6 @@ export default function App() {
       default: return null;
     }
   };
-
-  const navigate = useNavigate();
 
   return (
     <div className="min-h-screen text-slate-900 overflow-hidden font-chunky flex flex-col">
